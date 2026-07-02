@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Light theme tokens (RGB triplets for <alpha-value> support) */
+    --c-bg: 245 246 249;
+    --c-surface: 255 255 255;
+    --c-surface-2: 248 250 252;
+    --c-border: 226 232 240;
+    --c-text: 15 23 42;
+    --c-text-muted: 71 85 105;
+    --c-text-subtle: 148 163 184;
+    --c-brand: 79 70 229;
+    --c-brand-soft: 224 231 255;
+    --c-positive: 22 163 74;
+    --c-negative: 220 38 38;
+    --c-warning: 217 119 6;
+  }
+
+  .dark {
+    /* Dark theme tokens */
+    --c-bg: 9 11 18;
+    --c-surface: 20 24 33;
+    --c-surface-2: 28 33 44;
+    --c-border: 39 45 58;
+    --c-text: 237 240 245;
+    --c-text-muted: 156 165 181;
+    --c-text-subtle: 100 110 128;
+    --c-brand: 129 140 248;
+    --c-brand-soft: 37 36 71;
+    --c-positive: 52 211 153;
+    --c-negative: 248 113 113;
+    --c-warning: 251 191 36;
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-bg text-content font-sans antialiased;
+    font-feature-settings: 'tnum' 1, 'cv01' 1;
+  }
+
+  /* Tabular figures everywhere numbers matter */
+  .nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-border bg-surface p-5 shadow-card dark:shadow-card-dark;
+  }
+
+  .card-title {
+    @apply text-sm font-medium text-content-muted;
+  }
+
+  .stat {
+    @apply text-3xl font-semibold tracking-tight text-content nums;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-1.5 rounded-lg border border-border bg-surface-2 px-3 py-1.5 text-sm font-medium text-content-muted transition-colors hover:bg-brand-soft hover:text-brand disabled:cursor-not-allowed disabled:opacity-40;
+  }
+}
+
+/* Recharts focus outlines off; we style our own */
+.recharts-wrapper:focus,
+.recharts-surface:focus {
+  outline: none;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--c-border));
+  border-radius: 8px;
+}
