@@ -25,7 +25,7 @@ export function Header() {
       </div>
       <div className="flex items-center gap-2">
         <a href={TRADING_URL} className="btn h-10" rel="noopener">
-          📈 Trading
+          Trading
         </a>
         <button
           type="button"
