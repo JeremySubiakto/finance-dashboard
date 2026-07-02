@@ -2,6 +2,7 @@ import { useFinance } from '@/store/FinanceContext';
 import { useTheme } from '@/hooks/useTheme';
 import { formatFullDate } from '@/lib/format';
 import { MoonIcon, SunIcon } from '@/components/ui/icons';
+import { TRADING_URL } from '@/components/trading/TradingPnL';
 
 export function Header() {
   const { data } = useFinance();
@@ -22,15 +23,20 @@ export function Header() {
           </p>
         </div>
       </div>
-      <button
-        type="button"
-        onClick={toggle}
-        className="btn h-10 w-10 !px-0"
-        aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-        title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-      >
-        {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
-      </button>
+      <div className="flex items-center gap-2">
+        <a href={TRADING_URL} className="btn h-10" rel="noopener">
+          📈 Trading
+        </a>
+        <button
+          type="button"
+          onClick={toggle}
+          className="btn h-10 w-10 !px-0"
+          aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+          title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+        >
+          {theme === 'dark' ? <SunIcon /> : <MoonIcon />}
+        </button>
+      </div>
     </header>
   );
 }

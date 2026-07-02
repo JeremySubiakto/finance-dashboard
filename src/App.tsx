@@ -20,6 +20,8 @@ import { CashRunway } from '@/components/forward/CashRunway';
 import { NeedsWantsSplit } from '@/components/wishlist/NeedsWantsSplit';
 import { Wishlist } from '@/components/wishlist/Wishlist';
 
+import { TradingPnL } from '@/components/trading/TradingPnL';
+
 export default function App() {
   return (
     <FinanceProvider>
@@ -34,6 +36,10 @@ export default function App() {
             <SafeToSpendCard />
             <AccountBalancesCard />
           </div>
+
+          <Section title="Trading" className="grid grid-cols-1 gap-4">
+            <TradingPnL />
+          </Section>
 
           <Section
             title="Spending"

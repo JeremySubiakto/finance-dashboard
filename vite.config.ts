@@ -4,6 +4,8 @@ import { fileURLToPath, URL } from 'node:url';
 
 // https://vite.dev/config/
 export default defineConfig({
+  // Relative base so the build works under a sub-path (GitHub Pages).
+  base: './',
   plugins: [react()],
   resolve: {
     alias: {
