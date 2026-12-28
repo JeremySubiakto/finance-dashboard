@@ -1,5 +1,5 @@
 /**
- * Mock data layer — Indonesian edition (IDR).
+ * Mock data layer - Indonesian edition (IDR).
  *
  * This is the ONLY file that knows the numbers are fake. It produces a
  * `FinanceData` object (the same shape a real aggregator would return), so
@@ -71,7 +71,7 @@ const categories: Category[] = [
 
 /* ----------------------------- transaction gen ---------------------------- */
 
-/** mulberry32 — tiny deterministic PRNG. */
+/** mulberry32 - tiny deterministic PRNG. */
 function makeRng(seed: number) {
   let a = seed >>> 0;
   return () => {
@@ -109,7 +109,7 @@ const healthMerchants = ['Apotek Kimia Farma', 'Guardian', 'Halodoc', 'Watsons']
 for (const month of months) {
   const partial = month === '2026-06';
 
-  // Income — freelance mid-month + monthly salary (gajian) on the 25th
+  // Income - freelance mid-month + monthly salary (gajian) on the 25th
   if (inRange(month, 10)) tx({ accountId: 'acc-bca', date: day(month, 10), description: 'Proyek Freelance', merchant: 'Klien Freelance', categoryId: 'cat-income', amount: rp(between(4_200_000, 5_000_000)), type: 'income' });
   if (inRange(month, 25)) tx({ accountId: 'acc-bca', date: day(month, 25), description: 'Gaji Bulanan', merchant: 'PT Sinar Digital Nusantara', categoryId: 'cat-income', amount: rp(between(22_800_000, 23_600_000)), type: 'income' });
 
@@ -135,19 +135,19 @@ for (const month of months) {
   if (inRange(month, 16)) tx({ accountId: 'acc-cc', date: day(month, 16), description: 'Disney+ Hotstar', merchant: 'Disney+ Hotstar', categoryId: 'cat-subscriptions', amount: -39_000, type: 'expense', recurring: true });
   if (inRange(month, 22)) tx({ accountId: 'acc-cc', date: day(month, 22), description: 'Vidio Platinum', merchant: 'Vidio', categoryId: 'cat-subscriptions', amount: -49_000, type: 'expense', recurring: true });
 
-  // Groceries (~weekly) — paid via GoPay QRIS
+  // Groceries (~weekly) - paid via GoPay QRIS
   for (const d of [3, 10, 17, 24, 30]) {
     if (d > 28 && partial) continue;
     if (inRange(month, d)) tx({ accountId: 'acc-gopay', date: day(month, d), description: 'Belanja Bulanan', merchant: pick(groceryMerchants), categoryId: 'cat-groceries', amount: -rp(between(280_000, 850_000)), type: 'expense' });
   }
 
-  // Dining — several per month (GoFood / dine-in)
+  // Dining - several per month (GoFood / dine-in)
   const diningDays = [5, 6, 11, 13, 19, 20, 23, 25, 27];
   for (const d of diningDays) {
     if (inRange(month, d) && rng() > 0.15) tx({ accountId: 'acc-gopay', date: day(month, d), description: 'Makan', merchant: pick(diningMerchants), categoryId: 'cat-dining', amount: -rp(between(28_000, 220_000)), type: 'expense' });
   }
 
-  // Transport — bensin, Gojek/Grab, e-Toll
+  // Transport - bensin, Gojek/Grab, e-Toll
   if (inRange(month, 6)) tx({ accountId: 'acc-cc', date: day(month, 6), description: 'Bensin', merchant: 'Pertamina', categoryId: 'cat-transport', amount: -rp(between(180_000, 300_000)), type: 'expense' });
   if (inRange(month, 21)) tx({ accountId: 'acc-cc', date: day(month, 21), description: 'Bensin', merchant: 'Shell', categoryId: 'cat-transport', amount: -rp(between(180_000, 300_000)), type: 'expense' });
   if (inRange(month, 9)) tx({ accountId: 'acc-gopay', date: day(month, 9), description: 'Perjalanan', merchant: 'Gojek', categoryId: 'cat-transport', amount: -rp(between(60_000, 180_000)), type: 'expense' });
@@ -164,7 +164,7 @@ for (const month of months) {
     if (inRange(month, d) && rng() > 0.3) tx({ accountId: 'acc-gopay', date: day(month, d), description: 'Hiburan', merchant: pick(entertainmentMerchants), categoryId: 'cat-entertainment', amount: -rp(between(75_000, 350_000)), type: 'expense' });
   }
 
-  // Health — apotek / klinik
+  // Health - apotek / klinik
   if (inRange(month, 15) && rng() > 0.4) tx({ accountId: 'acc-gopay', date: day(month, 15), description: 'Apotek', merchant: pick(healthMerchants), categoryId: 'cat-health', amount: -rp(between(90_000, 580_000)), type: 'expense' });
 }
 

@@ -6,7 +6,7 @@ interface DeltaProps {
   /** How to render the number. */
   format: (n: number) => string;
   /**
-   * When true, a *decrease* is "good" (green) — use for spending/expenses.
+   * When true, a *decrease* is "good" (green) - use for spending/expenses.
    * Default false: an increase is good (net worth, income).
    */
   invert?: boolean;

@@ -10,7 +10,7 @@ import { money, percentSigned } from '@/lib/format';
  * On jeremysubiakto.github.io both dashboards share the same origin, so the
  * portfolio entered on the Trading side shows up here automatically.
  *
- * This card is intentionally isolated from the mock FinanceData layer — it is
+ * This card is intentionally isolated from the mock FinanceData layer - it is
  * the one component that shows *real* live data.
  */
 

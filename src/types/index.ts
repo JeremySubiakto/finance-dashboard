@@ -131,7 +131,7 @@ export interface Settings {
   monthlyIncome: number;
   /**
    * Dedicated monthly allowance for "wants". Drives wishlist affordability
-   * colors — wants are funded from this, not from leftover money.
+   * colors - wants are funded from this, not from leftover money.
    */
   wantsAllowance: number;
   /** Target % of income to save each month (used for safe-to-spend). */
@@ -153,7 +153,7 @@ export interface MonthlySnapshot {
 
 /**
  * The full dataset the dashboard renders. A real data source returns this same
- * shape — see `FinanceDataSource`.
+ * shape - see `FinanceDataSource`.
  */
 export interface FinanceData {
   settings: Settings;

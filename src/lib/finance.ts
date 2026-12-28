@@ -1,7 +1,7 @@
 /**
  * Derived finance calculations (selectors).
  *
- * Pure functions over `FinanceData`. Components never do money math inline —
+ * Pure functions over `FinanceData`. Components never do money math inline - 
  * they call these so the logic is testable and consistent. Nothing here mutates.
  */
 

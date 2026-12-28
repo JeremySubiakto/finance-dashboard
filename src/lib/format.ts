@@ -6,13 +6,13 @@ const idr = new Intl.NumberFormat('id-ID', {
   maximumFractionDigits: 0,
 });
 
-/** Rp 1.500.000 — Rupiah has no cents in practice, so always whole units. */
+/** Rp 1.500.000 - Rupiah has no cents in practice, so always whole units. */
 export function money(n: number): string {
   return idr.format(Math.round(n));
 }
 
 /**
- * Same as `money` — kept as a separate name where the USD model wanted cents.
+ * Same as `money` - kept as a separate name where the USD model wanted cents.
  * IDR carries no fractional units, so this is whole-Rupiah too.
  */
 export function moneyCents(n: number): string {

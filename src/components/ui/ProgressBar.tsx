@@ -2,7 +2,7 @@ interface ProgressBarProps {
   /** 0..1 (values > 1 are clamped visually but can be flagged via `over`). */
   value: number;
   variant?: 'brand' | 'positive' | 'warning' | 'negative';
-  /** Optional pace marker (0..1) — e.g. fraction of month elapsed. */
+  /** Optional pace marker (0..1) - e.g. fraction of month elapsed. */
   marker?: number;
   className?: string;
   /** Height utility class, defaults to h-2. */

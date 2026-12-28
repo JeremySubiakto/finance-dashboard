@@ -5,7 +5,7 @@ export default {
   theme: {
     extend: {
       colors: {
-        // Semantic tokens — driven by CSS variables (see index.css) so the
+        // Semantic tokens - driven by CSS variables (see index.css) so the
         // whole UI re-themes between light/dark by toggling a single class.
         bg: 'rgb(var(--c-bg) / <alpha-value>)',
         surface: 'rgb(var(--c-surface) / <alpha-value>)',

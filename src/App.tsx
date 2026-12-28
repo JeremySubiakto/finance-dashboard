@@ -29,7 +29,7 @@ export default function App() {
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
           <Header />
 
-          {/* Summary row — glanceable hero metrics */}
+          {/* Summary row - glanceable hero metrics */}
           <div className="mb-8 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
             <NetWorthCard />
             <CashFlowCard />
